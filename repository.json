@@ -1,0 +1,10 @@
+{
+	"Releases": [
+		{
+			"Id": "ShuntingCoupler",
+			"Version": "0.01.00",
+			"DownloadUrl": "https://github.com/gercj187/ShuntingCoupler/releases/download/ShuntingCoupler/ShuntingCoupler_v0.01.00.zip",
+			"changelog": ""
+		}
+	]
+}

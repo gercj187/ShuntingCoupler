@@ -1,0 +1,13 @@
+{
+	"Id": "ShuntingCoupler",
+	"Version": "1.00.00",
+	"DisplayName": "ShuntingCoupler",
+	"Author": "CJ187",
+	"EntryMethod": "ShuntingCoupler.Main.Load",
+	"AssemblyName": "ShuntingCoupler.dll",
+	"ManagerVersion": "0.27.2",
+	"Requirements": [ "custom_item_mod" ],
+	"LoadAfter": [ "Multiplayer" ],
+	"HomePage": "https://www.nexusmods.com/derailvalley/mods/1980",
+	"Repository": "https://raw.githubusercontent.com/gercj187/ShuntingCoupler/refs/heads/main/repository.json"
+}
