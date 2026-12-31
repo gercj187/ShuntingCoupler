@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>ShuntingCoupler</AssemblyName>
+    <RootNamespace>ShuntingCoupler</RootNamespace>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\build\</OutputPath>
+    <DebugType>none</DebugType>
+    <!-- Spielpfad wird automatisch in ..\Directory.Build.props gesucht -->
+  </PropertyGroup>
+
+  <!-- WICHTIG: keine Referenz auf MultiplayerAPI.dll - der MP-Teil liegt in ShuntingCoupler.Multiplayer.dll -->
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.2.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(DvManaged)\UnityModManager\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityModManager"><HintPath>$(DvManaged)\UnityModManager\UnityModManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(DvManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Utils"><HintPath>$(DvManaged)\DV.Utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Common"><HintPath>$(DvManaged)\DV.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.CabControls.Spec"><HintPath>$(DvManaged)\DV.CabControls.Spec.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Interaction"><HintPath>$(DvManaged)\DV.Interaction.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Inventory"><HintPath>$(DvManaged)\DV.Inventory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Localization"><HintPath>$(DvManaged)\DV.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.ThingTypes"><HintPath>$(DvManaged)\DV.ThingTypes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Simulation"><HintPath>$(DvManaged)\DV.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Layers"><HintPath>$(DvManaged)\DV.Layers.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.BrakeSystem"><HintPath>$(DvManaged)\DV.BrakeSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Highlighting"><HintPath>$(DvManaged)\DV.Highlighting.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="I2.Localization"><HintPath>$(DvManaged)\I2.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="WorldStreamer"><HintPath>$(DvManaged)\WorldStreamer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RootMotion"><HintPath>$(DvManaged)\RootMotion.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Mathematics"><HintPath>$(DvManaged)\Unity.Mathematics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DvManaged)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(DvManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(DvManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(DvManaged)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(DvManaged)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(DvManaged)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(DvManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(DvManaged)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(DvManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(DvManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="custom_item_mod"><HintPath>$(DvCustomItem)\custom_item_mod.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>
