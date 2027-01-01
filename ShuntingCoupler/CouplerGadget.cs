@@ -27,9 +27,11 @@ namespace ShuntingCoupler
 		private bool forcedRemoval;
 		private int pendingBreak;
 		private bool shownCoupled, syncPending;
+		private bool? liftValue;						// zuletzt ausgeführte Stellung des Hebe-Schalters
+		private bool movedBySwitch, liftSyncPending;
 
 		// Mehrere Kupplungen können am selben Schalter hängen, z. B. vorn und hinten
-		private static readonly System.Collections.Generic.List<ShuntingCouplerGadget> wired = new();
+		private static readonly System.Collections.Generic.List<ShuntingCouplerGadget> wired = new(), lifted = new();
 		private static GadgetSwitch? syncing;			// dieser Schalter wird gerade von der Mod umgestellt
 		private string message = "";
 		private float messageUntil;
@@ -39,6 +41,7 @@ namespace ShuntingCoupler
 			visual = GetComponentInChildren<CouplerVisual>(true);
 			unit = GetComponent<CouplerUnit>();
 			unit.Broken += mode => pendingBreak = mode;
+			unit.Moved += () => liftSyncPending |= !movedBySwitch;
 			RegisterWireLink<GadgetSwitch>(OnSwitchWired, OnSwitchUnwired, true);
 			base.Awake();
 		}
@@ -112,6 +115,9 @@ namespace ShuntingCoupler
 			if (!wantsRelease)
 			{
 				liftSwitch = sw;
+				liftValue = null;
+				lifted.RemoveAll(g => g == null);		// Reste einer früheren Welt
+				lifted.Add(this);
 				savedLift = sw.UID;
 				sw.OnOutputValueUpdated += OnLiftSwitch;
 				OnLiftSwitch(sw);
@@ -139,6 +145,7 @@ namespace ShuntingCoupler
 			{
 				sw.OnOutputValueUpdated -= OnLiftSwitch;
 				liftSwitch = null;
+				lifted.Remove(this);
 				savedLift = 0;
 			}
 			else if (sw == releaseSwitch)
@@ -153,8 +160,55 @@ namespace ShuntingCoupler
 		private void OnLiftSwitch(GadgetSwitch sw)
 		{
 			// ohne Strom bleibt die Stellung, wie sie ist; beim Laden gilt der gespeicherte Stand
-			if (sw.PowerState && WorldStreamingInit.IsLoaded)
-				unit.SetLowered(sw.OutputValueOf(this) > 0.5f, true);
+			if (!WorldStreamingInit.IsLoaded)
+			{
+				liftValue = sw.RawOutputValue > 0.5f;
+				return;
+			}
+			if (!sw.PowerState)
+				return;
+			bool lower = sw.OutputValueOf(this) > 0.5f;
+			if (liftValue == lower)
+				return;			// nur Strom kam wieder oder die Mod hat den Schalter nachgestellt
+			liftValue = lower;
+			movedBySwitch = true;
+			try { unit.SetLowered(lower, true); }
+			finally { movedBySwitch = false; }
+		}
+
+		/// <summary>Per Fernsteuerung bewegt: Hebe-Schalter zeigt an, ob mindestens eine seiner Kupplungen unten ist.</summary>
+		private void SyncLiftSwitch()
+		{
+			if (!liftSyncPending || !WorldStreamingInit.IsLoaded)
+				return;
+			liftSyncPending = false;
+			var sw = liftSwitch;
+			if (sw == null || sw is AlternatingController)
+				return;
+			bool lowered = false;
+			foreach (var g in lifted)
+				lowered |= g != null && g.liftSwitch == sw && g.unit.Lowered;
+			foreach (var g in lifted)
+				if (g != null && g.liftSwitch == sw)
+					g.liftValue = lowered;		// bewegt dadurch keine weitere Kupplung
+			if (sw.RawOutputValue > 0.5f == lowered)
+				return;
+			SetSwitch(sw, lowered);
+			ModLog.Info("Hebe-Schalter auf " + (lowered ? "An" : "Aus") + " gestellt");
+		}
+
+		private static void SetSwitch(GadgetSwitch sw, bool on)
+		{
+			syncing = sw;
+			try
+			{
+				sw.SetOutputValue(on ? 1f : 0f);
+				// sichtbaren Hebel mitnehmen, so macht es auch das HUD des Spiels
+				foreach (var lod in sw.LODObjects)
+					if (lod is GadgetSwitchLOD knob && knob.controlKnobControl != null)
+						knob.SyncControls();
+			}
+			finally { syncing = null; }
 		}
 
 		// Zweiter Schalter = Zustand: an, solange mindestens eine der angeschlossenen Kupplungen einen Wagen hält.
@@ -192,16 +246,7 @@ namespace ShuntingCoupler
 			syncPending = false;
 			if (sw is AlternatingController || sw.RawOutputValue > 0.5f == coupled)
 				return;
-			syncing = sw;
-			try
-			{
-				sw.SetOutputValue(coupled ? 1f : 0f);
-				// sichtbaren Hebel mitnehmen, so macht es auch das HUD des Spiels
-				foreach (var lod in sw.LODObjects)
-					if (lod is GadgetSwitchLOD knob && knob.controlKnobControl != null)
-						knob.SyncControls();
-			}
-			finally { syncing = null; }
+			SetSwitch(sw, coupled);
 			ModLog.Info("Kuppel-Schalter auf " + (coupled ? "An" : "Aus") + " gestellt");
 		}
 
@@ -223,6 +268,7 @@ namespace ShuntingCoupler
 				BreakOff(mode);
 				return;
 			}
+			SyncLiftSwitch();
 			SyncReleaseSwitch();
 			if (Time.time < messageUntil && !VRManager.IsVREnabled())
 				SingletonBehaviour<InteractionTextControllerNonVr>.Instance.DisplayText(message);

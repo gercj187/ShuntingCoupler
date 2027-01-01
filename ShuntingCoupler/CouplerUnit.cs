@@ -50,6 +50,9 @@ namespace ShuntingCoupler
 		public event System.Action<int>? Broken;
 		private bool breaking;
 
+		/// <summary>Stellung geändert (Schalter, Fernsteuerung oder anderer Spieler).</summary>
+		public event System.Action? Moved;
+
 		private CouplerVisual? visual;
 		private ControlImplBase? leverControl;
 		private float lift = 1f;						// 0 = unten, 1 = oben
@@ -217,6 +220,7 @@ namespace ShuntingCoupler
 			ModLog.Info(Describe() + (lowered ? ": senken" : ": heben") + (Coupler != null && Coupler.IsCoupled() ? " (wartet, noch gekuppelt)" : ""));
 			if (announce)
 				Mp.SendUnit(this, true, false);
+			Moved?.Invoke();
 		}
 
 		/// <summary>Öffnen (Schalter oder Lösehebel): entkuppelt und bleibt offen bis zur nächsten Berührung.</summary>

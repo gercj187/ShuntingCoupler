@@ -27,6 +27,7 @@
     <Reference Include="UnityModManager"><HintPath>$(DvManaged)\UnityModManager\UnityModManager.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(DvManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DV.Utils"><HintPath>$(DvManaged)\DV.Utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.NAudio"><HintPath>$(DvManaged)\DV.NAudio.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DV.Common"><HintPath>$(DvManaged)\DV.Common.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DV.CabControls.Spec"><HintPath>$(DvManaged)\DV.CabControls.Spec.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="DV.Interaction"><HintPath>$(DvManaged)\DV.Interaction.dll</HintPath><Private>false</Private></Reference>

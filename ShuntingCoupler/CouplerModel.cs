@@ -145,6 +145,10 @@ namespace ShuntingCoupler
 			if (parent != null)
 				root.transform.SetParent(parent, false);
 
+			// Montiert ohne Schatten: Die Lok hat je Ende nur eine echte Lichtquelle, direkt über dem Zughaken.
+			// Die Kupplung davor würde sonst den ganzen Lichtkegel der Scheinwerfer verdunkeln.
+			var shadows = withLods ? ShadowCastingMode.Off : ShadowCastingMode.On;
+
 			var nodes = new Dictionary<string, Transform> { ["Rangierkupplung"] = root.transform };
 			var lod = new[] { new List<Renderer>(), new List<Renderer>() };
 			foreach (var p in parts)
@@ -161,7 +165,7 @@ namespace ShuntingCoupler
 					go.AddComponent<MeshFilter>().sharedMesh = p.Lod[l];
 					var rend = go.AddComponent<MeshRenderer>();
 					rend.sharedMaterial = material;
-					rend.shadowCastingMode = ShadowCastingMode.On;
+					rend.shadowCastingMode = shadows;
 					lod[l].Add(rend);
 				}
 			}
@@ -172,6 +176,7 @@ namespace ShuntingCoupler
 			hose.AddComponent<MeshFilter>();
 			var hoseRenderer = hose.AddComponent<MeshRenderer>();
 			hoseRenderer.sharedMaterial = material;
+			hoseRenderer.shadowCastingMode = shadows;
 			lod[0].Add(hoseRenderer);
 			lod[1].Add(hoseRenderer);
 
