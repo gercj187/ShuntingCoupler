@@ -2,6 +2,18 @@
 	"Releases": [
 		{
 			"Id": "ShuntingCoupler",
+			"Version": "1.02.00",
+			"DownloadUrl": "https://github.com/gercj187/ShuntingCoupler/releases/download/ShuntingCoupler/ShuntingCoupler_v1.02.00.zip",
+			"changelog": "fixed headlight blocking"
+		},
+		{
+			"Id": "ShuntingCoupler",
+			"Version": "1.01.00",
+			"DownloadUrl": "https://github.com/gercj187/ShuntingCoupler/releases/download/ShuntingCoupler/ShuntingCoupler_v1.01.00.zip",
+			"changelog": "lowering/raising via remote controll"
+		},
+		{
+			"Id": "ShuntingCoupler",
 			"Version": "1.00.00",
 			"DownloadUrl": "https://github.com/gercj187/ShuntingCoupler/releases/download/ShuntingCoupler/ShuntingCoupler_v1.00.00.zip"
 		}

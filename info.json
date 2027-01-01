@@ -1,6 +1,6 @@
 {
 	"Id": "ShuntingCoupler",
-	"Version": "1.00.00",
+	"Version": "1.02.00",
 	"DisplayName": "ShuntingCoupler",
 	"Author": "CJ187",
 	"EntryMethod": "ShuntingCoupler.Main.Load",
